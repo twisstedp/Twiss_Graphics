@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Shop - Twiss Graphics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="icon" href="./assets/twiss-graphics-logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./style.css" />
+  <style>
+    main.shop-main { padding: 3.5rem 0; }
+    h1 { margin: 0 0 0.75rem; font-size: clamp(2rem, 3.8vw, 2.85rem); font-weight: 800; }
+    .shop-layout { display: grid; grid-template-columns: 1.85fr 1fr; gap: 1.75rem; align-items: start; }
+    .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.35rem; }
+    .product-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.1rem; }
+    .product-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 10px; margin-bottom: 0.9rem; border: 1px solid var(--border-subtle); }
+    .product-top { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.45rem; }
+    .product-card h2 { margin: 0; font-size: 1.15rem; color: var(--accent); }
+    .spec-box { background: var(--bg-deep); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.85rem 1rem; font-size: 0.8rem; color: var(--text-muted); line-height: 1.7; }
+    .product-card .btn, .panel .btn { width: 100%; }
+    .sidebar-stack { display: grid; gap: 1.35rem; position: sticky; top: 1.25rem; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem; }
+    .cart-items { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.75rem; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-subtle); font-size: 0.88rem; }
+    .cart-total { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 1rem; }
+    .track-row { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+    .track-result { background: var(--bg-deep); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.85rem 1rem; font-size: 0.84rem; color: var(--text-muted); }
+    @media (max-width: 920px) { .shop-layout { grid-template-columns: 1fr; } .sidebar-stack { position: static; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-wrap">
+      <a class="brand" href="./Index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="32" height="32" rx="8" stroke="#5bd7e2" stroke-width="2" />
+            <path d="M8 12H18M13 12V25" stroke="#fcfcff" stroke-width="2.4" stroke-linecap="round" />
+            <path d="M27 13.5C25.6 12.2 23.7 11.6 21.8 11.8C19.2 12.1 17.5 14.5 17.5 18C17.5 21.6 19.3 24.2 22.1 24.2C24.5 24.2 26.4 22.5 26.8 20.1H22.2" stroke="#5bd7e2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Twiss Graphics</span>
+          <span class="brand-sub">Wichita Web &amp; Lead Systems</span>
+        </span>
+      </a>
+
+      <div class="top-nav-group">
+        <nav class="top-nav" aria-label="Primary Page Navigation">
+          <a href="./Index.html">Home</a>
+          <a href="./About.html">About</a>
+          <a href="./Contact.html">Contact</a>
+          <a href="./shop.html" class="active" aria-current="page">Shop</a>
+        </nav>
+        <a href="./Contact.html" class="btn btn-primary">Free 5-Minute Audit</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-main container">
+    <span class="eyebrow">Twiss Graphics Hardware &amp; Desk Gear</span>
+    <h1>Shop</h1>
+    <p class="section-sub">Engineered workstation desk pads for software engineers, AI developers, and creative workstations.</p>
+
+    <div class="shop-layout">
+      <div class="product-grid">
+        <article class="product-card">
+          <div>
+            <img src="./assets/developer-normal.webp" alt="Developer Desk Pad" />
+            <div class="product-top"><h2>Developer Desk Pad</h2><span>$34.00</span></div>
+            <p>Micro-weave tracking surface with 16&quot;&times;32&quot; stitched edge.</p>
+          </div>
+          <div class="spec-box"><strong>16&quot;&times;32&quot;</strong> · US Domestic Print Facility</div>
+          <button type="button" class="btn btn-primary add-to-cart" data-id="dev-mat" data-name="Developer Desk Pad (16x32)" data-price="34">Add to Cart</button>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <img src="./assets/ai-automation-normal.webp" alt="AI Automation Desk Pad" />
+            <div class="product-top"><h2>AI Automation Desk Pad</h2><span>$34.00</span></div>
+            <p>Low-friction weave built for AI builders and automation setups.</p>
+          </div>
+          <div class="spec-box"><strong>16&quot;&times;32&quot;</strong> · US Domestic Print Facility</div>
+          <button type="button" class="btn btn-primary add-to-cart" data-id="ai-mat" data-name="AI Automation Desk Pad (16x32)" data-price="34">Add to Cart</button>
+        </article>
+
+        <article class="product-card">
+          <div>
+            <img src="./assets/geo-mat-normal.webp" alt="Geometric Desk Pad" />
+            <div class="product-top"><h2>Geometric Desk Pad</h2><span>$34.00</span></div>
+            <p>Minimal geometric linework with non-slip base.</p>
+          </div>
+          <div class="spec-box"><strong>16&quot;&times;32&quot;</strong> · US Domestic Print Facility</div>
+          <button type="button" class="btn btn-primary add-to-cart" data-id="geo-mat" data-name="Geometric Desk Pad (16x32)" data-price="34">Add to Cart</button>
+        </article>
+      </div>
+
+      <aside class="sidebar-stack">
+        <section class="panel" id="cart-panel">
+          <h2 class="section-title">Your Cart</h2>
+          <p id="cart-empty-msg">Your cart is empty.</p>
+          <ul class="cart-items" id="cart-items-list"></ul>
+          <div class="cart-total"><span>Subtotal</span><span id="cart-subtotal">$0.00</span></div>
+          <a class="btn btn-primary" href="./Shop_order_confirmed.html">Complete Order</a>
+        </section>
+
+        <section class="panel">
+          <h2 class="section-title">Order Tracking</h2>
+          <div class="track-row">
+            <input id="order-lookup-input" placeholder="Order # (e.g. TG-1042)" />
+            <button type="button" class="btn btn-primary" id="track-order-btn">Track</button>
+          </div>
+          <div class="track-result" id="track-result">Enter an order ID to check status.</div>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; <span id="year">2026</span> Twiss Graphics · Wichita, KS</div>
+      <div><a href="mailto:info@twiss.graphics">info@twiss.graphics</a></div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+    const STORAGE_KEY = "twiss_cart_v1";
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    function renderCart() {
+      const list = document.getElementById("cart-items-list");
+      const empty = document.getElementById("cart-empty-msg");
+      const subEl = document.getElementById("cart-subtotal");
+      list.innerHTML = "";
+      let total = 0;
+      for (const item of cart) {
+        total += item.qty * item.price;
+        const li = document.createElement("li");
+        li.className = "cart-item";
+        li.innerHTML = `<span>${item.name} × ${item.qty}</span><button type="button" class="btn btn-secondary" data-remove="${item.id}">Remove</button>`;
+        list.appendChild(li);
+      }
+      empty.style.display = cart.length ? "none" : "block";
+      subEl.textContent = `$${total.toFixed(2)}`;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+    }
+    document.querySelectorAll(".add-to-cart").forEach((btn) => btn.addEventListener("click", () => {
+      const { id, name, price } = btn.dataset;
+      const found = cart.find((i) => i.id === id);
+      if (found) found.qty += 1; else cart.push({ id, name, price: Number(price), qty: 1 });
+      renderCart();
+    }));
+    document.getElementById("cart-items-list").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-remove]");
+      if (!btn) return;
+      cart = cart.filter((i) => i.id !== btn.dataset.remove);
+      renderCart();
+    });
+    document.getElementById("track-order-btn").addEventListener("click", () => {
+      const code = document.getElementById("order-lookup-input").value.trim() || "TG-1042";
+      document.getElementById("track-result").textContent = `Order ${code}: In production at US domestic facility (2–4 business days).`;
+    });
+    renderCart();
+  </script>
+</body>
+</html>
